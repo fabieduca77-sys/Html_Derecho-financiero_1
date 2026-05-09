@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derecho Financiero — REA | UPAL DER503</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== LICENSE CC BY 4.0 ===== */
+  :root {
+    --gold: #C09A35;
+    --gold-light: #F5E9C0;
+    --gold-dark: #7A5F18;
+    --navy: #0D1B2A;
+    --navy-mid: #1B3250;
+    --navy-light: #2A4A6B;
+    --cream: #FAF7F0;
+    --cream-dark: #EDE8DA;
+    --text: #1A1A2E;
+    --text-muted: #5A6070;
+    --success: #1D6B44;
+    --success-bg: #E6F4EC;
+    --danger: #A32D2D;
+    --danger-bg: #FCEBEB;
+    --warning: #7A5F18;
+    --warning-bg: #FDF4DC;
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+ 
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 32px 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p.lead {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 580px;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-bg-lines {
+    position: absolute; top: 0; right: -60px; height: 100%; width: 50%;
+    opacity: 0.04;
+    background: repeating-linear-gradient(
+      90deg, #fff 0px, #fff 1px, transparent 1px, transparent 40px
+    );
+  }
+ 
+  /* ===== NAV ===== */
+  .toc-bar {
+    background: var(--navy-mid);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .toc-bar nav {
+    max-width: 900px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .toc-bar a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 13px 18px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-bar a:hover { color: var(--gold); border-color: var(--gold); }
+ 
+  /* ===== MAIN LAYOUT ===== */
+  main { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+ 
+  /* ===== SECTION ===== */
+  .section {
+    margin-top: 56px;
+    scroll-margin-top: 60px;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--cream-dark);
+  }
+ 
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .card p { font-size: 0.97rem; color: var(--text-muted); }
+ 
+  .card.accent-gold { border-left: 4px solid var(--gold); }
+  .card.accent-navy { border-left: 4px solid var(--navy-light); }
+ 
+  /* ===== DEFINITION BOX ===== */
+  .def-box {
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .def-box::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px; left: 20px;
+    line-height: 1;
+  }
+  .def-box p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.88);
+    position: relative; z-index: 1;
+  }
+  .def-box .def-source {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+ 
+  /* ===== GRID BRANCHES ===== */
+  .branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .branch-card {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius);
+    padding: 22px 22px 18px;
+    border-top: 4px solid var(--navy-light);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .branch-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13,27,42,0.1);
+  }
+  .branch-card.gold { border-top-color: var(--gold); }
+  .branch-card.teal { border-top-color: #1D6B44; }
+  .branch-card.coral { border-top-color: #C0462A; }
+  .branch-card.purple { border-top-color: #534AB7; }
+  .branch-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .branch-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .branch-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+ 
+  /* ===== PRINCIPLES ===== */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .principle-pill {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .principle-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .principle-pill h4 { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .principle-pill p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+ 
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    margin: 24px 0;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--cream-dark);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -26px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-date {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold-dark);
+    margin-bottom: 4px;
+  }
+  .timeline-text { font-size: 0.92rem; color: var(--text-muted); }
+ 
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight {
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.93rem;
+  }
+  .highlight.info { background: #E6EFF9; border-left: 3px solid #185FA5; color: #0C447C; }
+  .highlight.warn { background: var(--warning-bg); border-left: 3px solid var(--gold); color: var(--warning); }
+  .highlight.success { background: var(--success-bg); border-left: 3px solid var(--success); color: var(--success); }
+ 
+  /* ===== ACTIVITY ===== */
+  #actividad { scroll-margin-top: 60px; }
+  .activity-header {
+    background: var(--navy);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 28px 32px;
+    color: white;
+  }
+  .activity-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 8px;
+    color: white;
+  }
+  .activity-header p { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .activity-body {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 32px;
+  }
+ 
+  /* Timer */
+  .timer-bar {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    margin-bottom: 28px;
+  }
+  .timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--navy);
+    min-width: 90px;
+  }
+  .timer-label { font-size: 0.8rem; color: var(--text-muted); flex: 1; }
+  .timer-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .timer-btn:hover { background: var(--navy-light); }
+  .timer-btn.danger { background: var(--danger); }
+ 
+  /* Questions */
+  .question-block {
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .question-block:last-child { border-bottom: none; }
+  .q-number {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold-dark);
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--navy);
+    margin-bottom: 16px; font-weight: 700;
+  }
+  .q-type {
+    font-size: 0.75rem; color: var(--text-muted);
+    margin-bottom: 12px; font-style: italic;
+  }
+ 
+  /* MCQ */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    background: var(--cream);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: all 0.18s;
+    line-height: 1.5;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .opt-btn:hover { border-color: var(--navy-light); background: white; }
+  .opt-btn.selected { border-color: var(--navy); background: #EAF0F8; color: var(--navy); font-weight: 600; }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+  .opt-btn:disabled { cursor: default; }
+ 
+  /* True/False */
+  .tf-row { display: flex; gap: 12px; }
+  .tf-btn {
+    flex: 1;
+    padding: 14px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .tf-btn.v { color: var(--success); }
+  .tf-btn.f { color: var(--danger); }
+  .tf-btn.correct { background: var(--success-bg); border-color: var(--success); }
+  .tf-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .tf-btn:disabled { cursor: default; }
+ 
+  /* Textarea */
+  .q-textarea {
+    width: 100%;
+    min-height: 100px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .q-textarea:focus { outline: none; border-color: var(--navy-light); background: white; }
+ 
+  /* Submit */
+  .check-btn {
+    margin-top: 12px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .check-btn:hover { background: var(--gold-dark); color: white; }
+ 
+  /* Feedback */
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback.ok { background: var(--success-bg); color: var(--success); border-left: 3px solid var(--success); }
+  .feedback.ko { background: var(--danger-bg); color: var(--danger); border-left: 3px solid var(--danger); }
+  .feedback.neutral { background: var(--warning-bg); color: var(--warning); border-left: 3px solid var(--gold); }
+ 
+  /* Score */
+  .score-panel {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-top: 28px;
+    color: white;
+    text-align: center;
+    display: none;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+  .score-label { font-size: 1rem; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .score-msg { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+ 
+  .submit-all-btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .submit-all-btn:hover { background: var(--navy-light); }
+ 
+  /* ===== BCB TABLE ===== */
+  .bcb-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 16px 0; }
+  .bcb-table th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .bcb-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  .bcb-table tr:nth-child(even) td { background: var(--cream); }
+  .bcb-table td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+ 
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 0.82rem;
+    line-height: 1.9;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  .cc-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+  }
+ 
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .hero-inner { padding: 40px 20px 32px; }
+    main { padding: 0 16px 60px; }
+    .branches-grid { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .activity-body { padding: 20px; }
+    .timer-display { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ===== HERO ===== -->
+<header class="hero" id="inicio">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-inner">
+    <span class="hero-badge">REA · DER503 · Derecho Tributario</span>
+    <h1>Unidad II:<br><span>Derecho Financiero</span></h1>
+    <p class="lead">Material de aprendizaje autónomo para estudiantes de Derecho de pregrado. Incluye lectura estructurada y actividad de evaluación (2 horas).</p>
+    <div class="hero-meta">
+      <span>⏱ Lectura: ~60 min</span>
+      <span>✏ Actividad: ~60 min</span>
+      <span>📚 Nivel: Pregrado</span>
+      <span>🏛 Contexto: Bolivia</span>
+      <span>© CC BY 4.0</span>
+    </div>
+  </div>
+</header>
+ 
+<!-- ===== NAV ===== -->
+<div class="toc-bar">
+  <nav>
+    <a href="#etimologia">Etimología</a>
+    <a href="#concepto">Concepto</a>
+    <a href="#ramas">Ramas</a>
+    <a href="#principios">Principios</a>
+    <a href="#instituciones">Instituciones</a>
+    <a href="#actividad">✏ Actividad</a>
+  </nav>
+</div>
+ 
+<main>
+ 
+  <!-- ===== INTRO ===== -->
+  <section class="section" id="intro">
+    <div class="highlight info">
+      <strong>Instrucciones:</strong> Lee cada sección con atención y toma notas. Al llegar a la sección <em>Actividad</em>, inicia el temporizador y responde las preguntas en el tiempo estimado. La retroalimentación es inmediata.
+    </div>
+  </section>
+ 
+  <!-- ===== 1. ETIMOLOGÍA ===== -->
+  <section class="section" id="etimologia">
+    <p class="section-label">Sección 1</p>
+    <h2 class="section-title">Origen etimológico de la palabra "Finanzas"</h2>
+ 
+    <p style="color:var(--text-muted);margin-bottom:20px;">
+      Comprender el origen del término <em>finanzas</em> permite entender el ámbito y la evolución histórica de la disciplina. La palabra tiene dos hipótesis de origen.
+    </p>
+ 
+    <div class="card accent-gold">
+      <h3 class="card-title">Hipótesis francesa (mayoritaria)</h3>
+      <p>El vocablo <strong>Finanzas</strong> es un galicismo que deriva de la palabra francesa <em>FINANZES</em>, referida a los ingresos y egresos del Estado y de las comunas. Su evolución es la siguiente:</p>
+    </div>
+ 
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Latín clásico</div>
+        <div class="timeline-text"><strong>FINIRE</strong> — "terminar, finalizar". Raíz de toda la familia léxica.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Edad Media</div>
+        <div class="timeline-text"><strong>FINATIO / FINANTIS</strong> — "pago o cancelación de una deuda". El dinero como acto de conclusión de una obligación.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Siglo XIII</div>
+        <div class="timeline-text"><strong>FINANZE</strong> — "recursos pecuniarios" y "asuntos de dinero". Más tarde designó negocios monetarios y bursátiles.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Siglo XIX</div>
+        <div class="timeline-text"><strong>FINANZES</strong> — "recursos y gastos del Estado y de las comunas". Sentido público y gubernamental consolidado.</div>
+      </div>
+    </div>
+ 
+    <div class="card accent-navy">
+      <h3 class="card-title">Hipótesis inglesa (alternativa)</h3>
+      <p>Otros autores sostienen que <em>Finanzas</em> proviene de la voz inglesa <strong>FINE</strong>, que designaba el tributo exigido por el señor feudal a sus vasallos para permitirles realizar actos de transferencia de sus parcelas de tierra. Bajo esta visión, el origen es fiscal desde su inicio.</p>
+    </div>
+ 
+    <div class="highlight warn">
+      <strong>Bolivia:</strong> En castellano, el equivalente histórico es <em>Hacienda Pública</em>. En Bolivia, el Ministerio del ramo se llamó "Hacienda" hasta 1970, luego "Finanzas", y actualmente retomó la denominación de Ministerio de Economía y Finanzas Públicas.
+    </div>
+  </section>
+ 
+  <!-- ===== 2. CONCEPTO ===== -->
+  <section class="section" id="concepto">
+    <p class="section-label">Sección 2</p>
+    <h2 class="section-title">Concepto y definición de Derecho Financiero</h2>
+ 
+    <div class="def-box">
+      <p>El Derecho Financiero es una <strong>rama del Derecho Público</strong> que tiene por objeto el estudio de los aspectos jurídicos de la <strong>Actividad Financiera del Estado</strong>.</p>
+      <p class="def-source">— Jorge Ayala Zelada</p>
+    </div>
+ 
+    <p style="color:var(--text-muted);margin:20px 0 16px;">Una segunda definición lo concibe desde la perspectiva del conjunto normativo:</p>
+ 
+    <div class="def-box" style="background:var(--navy-mid)">
+      <p>El Derecho Financiero es el <strong>conjunto de normas jurídicas</strong> que regulan las relaciones públicas surgidas en el proceso de formación, distribución y utilización de los <strong>fondos monetarios</strong> (recursos financieros) del Estado y de las autoridades locales, necesarios para el cumplimiento de sus tareas.</p>
+      <p class="def-source">— Definición institucional</p>
+    </div>
+ 
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin:28px 0 14px;font-size:1.15rem;">Actividad Financiera del Estado</h3>
+    <div class="card accent-gold">
+      <p>Es aquella que consiste en la obtención de <strong>INGRESOS</strong> para efectuar <strong>EGRESOS</strong> (con mayor propiedad, GASTOS) con la finalidad de atender el <strong>interés público y colectivo</strong>. Esta actividad es realizada por el Estado mediante sus organismos o reparticiones públicas correspondientes.</p>
+    </div>
+ 
+    <div class="branches-grid" style="margin-top:20px;">
+      <div class="branch-card gold">
+        <div class="branch-num">Elemento 1</div>
+        <h3>Ingresos</h3>
+        <p>Recursos económicos que el Estado capta a través de tributos, crédito público, utilidades empresariales y otras fuentes.</p>
+      </div>
+      <div class="branch-card teal">
+        <div class="branch-num">Elemento 2</div>
+        <h3>Egresos / Gastos</h3>
+        <p>Desembolsos realizados por el Estado para satisfacer necesidades colectivas: salud, educación, seguridad, infraestructura.</p>
+      </div>
+      <div class="branch-card coral">
+        <div class="branch-num">Elemento 3</div>
+        <h3>Interés público y colectivo</h3>
+        <p>Finalidad última de toda la actividad financiera: beneficiar a la sociedad en su conjunto, no a intereses particulares.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===== 3. RAMAS ===== -->
+  <section class="section" id="ramas">
+    <p class="section-label">Sección 3</p>
+    <h2 class="section-title">Contenido del Derecho Financiero: sus ramas</h2>
+    <p style="color:var(--text-muted);margin-bottom:20px;">El Derecho Financiero se subdivide en cinco ramas especializadas, cada una con objeto y normas propias:</p>
+ 
+    <div class="branches-grid">
+      <div class="branch-card gold">
+        <div class="branch-num">Rama A</div>
+        <h3>Derecho Presupuestario</h3>
+        <p>Regula la formulación, presentación, discusión, aprobación, promulgación, publicación, ejecución y control de los presupuestos del sector público. Los presupuestos se aprueban anualmente mediante el <em>Presupuesto Consolidado del Sector Público</em>.</p>
+      </div>
+      <div class="branch-card teal">
+        <div class="branch-num">Rama B</div>
+        <h3>Derecho Patrimonial Público</h3>
+        <p>Estudia las normas sobre los <strong>bienes patrimoniales del Estado</strong>: dominio originario e imprescriptible sobre riquezas naturales del suelo, subsuelo, aguas, yacimientos de hidrocarburos, minerales, etc.</p>
+      </div>
+      <div class="branch-card coral">
+        <div class="branch-num">Rama C</div>
+        <h3>Derecho Monetario y Bancario Público</h3>
+        <p>Regula las políticas de emisión monetaria, reservas, tasas activas y pasivas del sistema financiero, actividades del Banco Central de Bolivia y la intermediación financiera (bancos, cooperativas de ahorro y crédito).</p>
+      </div>
+      <div class="branch-card purple">
+        <div class="branch-num">Rama D</div>
+        <h3>Derecho Tributario</h3>
+        <p>La rama <strong>más desarrollada</strong>. Regula el vínculo jurídico-obligacional entre el Estado (que crea y exige tributos) y los sujetos pasivos (contribuyentes o sustitutos obligados al pago). Base legal: CPE, Ley N° 2492 (Código Tributario Boliviano), Ley 843.</p>
+      </div>
+      <div class="branch-card gold">
+        <div class="branch-num">Rama E</div>
+        <h3>Derecho del Crédito Público</h3>
+        <p>Normas que regulan la obtención de financiamiento interno y externo mediante préstamos y empréstitos. Base legal: Ley Orgánica del BCB N° 1670, D.S. N° 21060, Ley 1178 y Ley de Entidades Financieras.</p>
+      </div>
+    </div>
+ 
+    <div class="highlight success">
+      <strong>Dato clave:</strong> El Derecho Tributario es la rama más desarrollada del Derecho Financiero porque su aplicación cotidiana es la más amplia: involucra a todos los ciudadanos y empresas en su relación con el Estado.
+    </div>
+  </section>
+ 
+  <!-- ===== 4. PRINCIPIOS ===== -->
+  <section class="section" id="principios">
+    <p class="section-label">Sección 4</p>
+    <h2 class="section-title">Principios de la Política Fiscal (Art. 323, CPE)</h2>
+ 
+    <p style="color:var(--text-muted);margin-bottom:16px;">La Constitución Política del Estado Plurinacional de Bolivia, en su artículo 323, parágrafo I, establece que la Política Fiscal se basa en los siguientes principios:</p>
+ 
+    <div class="principles-grid">
+      <div class="principle-pill">
+        <div class="principle-icon">CE</div>
+        <div>
+          <h4>Capacidad Económica</h4>
+          <p>Las normas tributarias deben reflejar la aptitud económica de las personas para contribuir (Tufíño).</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">IG</div>
+        <div>
+          <h4>Igualdad</h4>
+          <p>Son desiguales los impuestos que gravan solo una fuente de renta. La carga debe aplicarse sin discriminación.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">PG</div>
+        <div>
+          <h4>Progresividad</h4>
+          <p>Instrumento de equidad: contribuye más quien tiene más, menos quien tiene menos; puede exonerar a los de menor capacidad.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">PR</div>
+        <div>
+          <h4>Proporcionalidad</h4>
+          <p>Los impuestos no deben resultar desproporcionados respecto a la capacidad económica de los individuos.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">TR</div>
+        <div>
+          <h4>Transparencia</h4>
+          <p>Manejo visible y responsable entre gobierno y sociedad: acceso a la información, control social y rendición pública de cuentas.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">UN</div>
+        <div>
+          <h4>Universalidad</h4>
+          <p>Ausencia de privilegios y discriminación: la carga tributaria alcanza a todos los que tengan capacidad contributiva, sin distinción.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">CT</div>
+        <div>
+          <h4>Control</h4>
+          <p>Sometimiento de los actos administrativos al control de legalidad por medio de jueces y tribunales.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">SA</div>
+        <div>
+          <h4>Sencillez Administrativa</h4>
+          <p>Simplificación de los procedimientos de la administración tributaria de forma clara y accesible para los ciudadanos.</p>
+        </div>
+      </div>
+      <div class="principle-pill">
+        <div class="principle-icon">CR</div>
+        <div>
+          <h4>Capacidad Recaudatoria</h4>
+          <p>El Estado ejerce facultades de recaudación a través de administraciones tributarias nacionales, departamentales y municipales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===== 5. INSTITUCIONES ===== -->
+  <section class="section" id="instituciones">
+    <p class="section-label">Sección 5</p>
+    <h2 class="section-title">Instituciones relacionadas al Derecho Financiero</h2>
+ 
+    <div class="card accent-gold">
+      <h3 class="card-title">Ministerio de Economía y Finanzas Públicas</h3>
+      <p>Su propósito es consolidar el <em>Modelo Económico Social Comunitario Productivo</em>, basado en el Vivir Bien, mediante la formulación e implementación de políticas macroeconómicas soberanas que preserven la estabilidad y promuevan la equidad económica y social en el marco del Estado Plurinacional.</p>
+    </div>
+ 
+    <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin:24px 0 14px;font-size:1.15rem;">Banco Central de Bolivia (BCB) — Ley N° 1670 de 31/10/1995</h3>
+ 
+    <p style="color:var(--text-muted);margin-bottom:14px;">El BCB es la institución rectora del sistema financiero boliviano. A continuación se sintetizan sus principales atribuciones según la Ley N° 1670:</p>
+ 
+    <div style="overflow-x:auto;">
+      <table class="bcb-table">
+        <thead>
+          <tr><th>Artículo</th><th>Atribución principal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Art. 1</td><td>Institución autárquica, única autoridad monetaria y cambiaria del país, órgano rector de la intermediación financiera nacional.</td></tr>
+          <tr><td>Art. 2</td><td>Objeto: procurar la estabilidad del poder adquisitivo interno de la moneda nacional.</td></tr>
+          <tr><td>Art. 3</td><td>Formula políticas monetarias, cambiarias y de intermediación financiera (crediticia y bancaria).</td></tr>
+          <tr><td>Art. 6</td><td>Ejecuta la política monetaria, regula cantidad de dinero y crédito; puede emitir y adquirir títulos valores.</td></tr>
+          <tr><td>Art. 7</td><td>Puede establecer encajes legales obligatorios para bancos; supervisión a cargo de la Superintendencia.</td></tr>
+          <tr><td>Art. 10</td><td>Ejerce en forma exclusiva e indelegable la emisión del "Boliviano" (billetes y monedas).</td></tr>
+          <tr><td>Art. 14–17</td><td>Vela por las Reservas Internacionales, que son inembargables y no sujetas a tributos estatales.</td></tr>
+        </tbody>
+      </table>
+    </div>
+ 
+    <div class="highlight info" style="margin-top:20px;">
+      <strong>Vinculación con el Derecho Financiero:</strong> El BCB es el referente institucional central tanto del Derecho Monetario y Bancario como del Derecho del Crédito Público, dos de las cinco ramas del Derecho Financiero estudiadas en esta unidad.
+    </div>
+  </section>
+ 
+  <!-- ===== ACTIVIDAD ===== -->
+  <section class="section" id="actividad">
+    <p class="section-label">Actividad de refuerzo</p>
+    <h2 class="section-title">Evaluación formativa — Unidad II</h2>
+ 
+    <div class="highlight warn" style="margin-bottom:24px;">
+      <strong>Instrucciones:</strong> Inicia el temporizador. Tienes <strong>60 minutos</strong> para responder las 10 preguntas. Las preguntas de opción múltiple y verdadero/falso tienen retroalimentación inmediata. Las preguntas abiertas incluyen una respuesta orientadora. ¡Éxito!
+    </div>
+ 
+    <div style="background:white;border:1px solid var(--cream-dark);border-radius:var(--radius);overflow:hidden;">
+      <div class="activity-header">
+        <h2>Control de lectura — Derecho Financiero</h2>
+        <p>10 preguntas · Modalidades mixtas · Tiempo sugerido: 60 minutos</p>
+      </div>
+      <div class="activity-body">
+ 
+        <!-- TEMPORIZADOR -->
+        <div class="timer-bar">
+          <div>
+            <div class="timer-display" id="timer-display">60:00</div>
+            <div class="timer-label">Tiempo restante — Presiona "Iniciar" cuando estés listo</div>
+          </div>
+          <button class="timer-btn" id="timer-start-btn" onclick="startTimer()">Iniciar</button>
+          <button class="timer-btn danger" id="timer-reset-btn" onclick="resetTimer()">Reiniciar</button>
+        </div>
+ 
+        <!-- P1 -->
+        <div class="question-block" id="q1">
+          <div class="q-number">Pregunta 1 de 10</div>
+          <div class="q-text">¿De qué vocablo latino proviene etimológicamente la palabra "Finanzas"?</div>
+          <div class="q-type">Opción múltiple — selecciona la respuesta correcta</div>
+          <div class="options">
+            <button class="opt-btn" onclick="checkMCQ('q1',this,'a')">a) FINE (inglés feudal)</button>
+            <button class="opt-btn" onclick="checkMCQ('q1',this,'b')">b) FINIRE (latín: terminar)</button>
+            <button class="opt-btn" onclick="checkMCQ('q1',this,'c')">c) FINANCIERO (castellano medieval)</button>
+            <button class="opt-btn" onclick="checkMCQ('q1',this,'d')">d) FINIS (latín: fin o límite)</button>
+          </div>
+          <div class="feedback" id="q1-fb"></div>
+        </div>
+ 
+        <!-- P2 -->
+        <div class="question-block" id="q2">
+          <div class="q-number">Pregunta 2 de 10</div>
+          <div class="q-text">Según Jorge Ayala Zelada, ¿cuál es la definición correcta de "Actividad Financiera del Estado"?</div>
+          <div class="q-type">Opción múltiple</div>
+          <div class="options">
+            <button class="opt-btn" onclick="checkMCQ('q2',this,'a')">a) La actividad de emisión monetaria y regulación cambiaria del Banco Central.</button>
+            <button class="opt-btn" onclick="checkMCQ('q2',this,'b')">b) La que consiste en la obtención de ingresos para efectuar gastos con la finalidad de atender el interés público y colectivo.</button>
+            <button class="opt-btn" onclick="checkMCQ('q2',this,'c')">c) La administración del patrimonio privado del Estado mediante empresas públicas.</button>
+            <button class="opt-btn" onclick="checkMCQ('q2',this,'d')">d) La formulación y ejecución del presupuesto general de la nación.</button>
+          </div>
+          <div class="feedback" id="q2-fb"></div>
+        </div>
+ 
+        <!-- P3 -->
+        <div class="question-block" id="q3">
+          <div class="q-number">Pregunta 3 de 10</div>
+          <div class="q-text">¿Cuáles son los tres elementos de la Actividad Financiera del Estado?</div>
+          <div class="q-type">Opción múltiple</div>
+          <div class="options">
+            <button class="opt-btn" onclick="checkMCQ('q3',this,'a')">a) Tributos, multas y empréstitos</button>
+            <button class="opt-btn" onclick="checkMCQ('q3',this,'b')">b) Ingresos, egresos e interés público y colectivo</button>
+            <button class="opt-btn" onclick="checkMCQ('q3',this,'c')">c) Presupuesto, patrimonio y crédito</button>
+            <button class="opt-btn" onclick="checkMCQ('q3',this,'d')">d) Emisión, reservas y regulación bancaria</button>
+          </div>
+          <div class="feedback" id="q3-fb"></div>
+        </div>
+ 
+        <!-- P4 V/F -->
+        <div class="question-block" id="q4">
+          <div class="q-number">Pregunta 4 de 10</div>
+          <div class="q-text">El Derecho Tributario es la rama <em>menos</em> desarrollada del Derecho Financiero, porque su aplicación es reducida.</div>
+          <div class="q-type">Verdadero / Falso</div>
+          <div class="tf-row">
+            <button class="tf-btn v" onclick="checkTF('q4',this,false)">✓ Verdadero</button>
+            <button class="tf-btn f" onclick="checkTF('q4',this,true)">✗ Falso</button>
+          </div>
+          <div class="feedback" id="q4-fb"></div>
+        </div>
+ 
+        <!-- P5 -->
+        <div class="question-block" id="q5">
+          <div class="q-number">Pregunta 5 de 10</div>
+          <div class="q-text">¿Qué rama del Derecho Financiero estudia las normas sobre el dominio originario e imprescriptible del Estado sobre los yacimientos de hidrocarburos?</div>
+          <div class="q-type">Opción múltiple</div>
+          <div class="options">
+            <button class="opt-btn" onclick="checkMCQ('q5',this,'a')">a) Derecho Presupuestario</button>
+            <button class="opt-btn" onclick="checkMCQ('q5',this,'b')">b) Derecho Tributario</button>
+            <button class="opt-btn" onclick="checkMCQ('q5',this,'c')">c) Derecho Patrimonial Público</button>
+            <button class="opt-btn" onclick="checkMCQ('q5',this,'d')">d) Derecho del Crédito Público</button>
+          </div>
+          <div class="feedback" id="q5-fb"></div>
+        </div>
+ 
+        <!-- P6 V/F -->
+        <div class="question-block" id="q6">
+          <div class="q-number">Pregunta 6 de 10</div>
+          <div class="q-text">El principio de Progresividad implica que todos los ciudadanos paguen exactamente el mismo monto de impuestos, independientemente de su riqueza.</div>
+          <div class="q-type">Verdadero / Falso</div>
+          <div class="tf-row">
+            <button class="tf-btn v" onclick="checkTF('q6',this,false)">✓ Verdadero</button>
+            <button class="tf-btn f" onclick="checkTF('q6',this,true)">✗ Falso</button>
+          </div>
+          <div class="feedback" id="q6-fb"></div>
+        </div>
+ 
+        <!-- P7 -->
+        <div class="question-block" id="q7">
+          <div class="q-number">Pregunta 7 de 10</div>
+          <div class="q-text">¿Qué artículo de la Constitución Política del Estado Plurinacional de Bolivia establece los principios de la Política Fiscal?</div>
+          <div class="q-type">Opción múltiple</div>
+          <div class="options">
+            <button class="opt-btn" onclick="checkMCQ('q7',this,'a')">a) Artículo 306</button>
+            <button class="opt-btn" onclick="checkMCQ('q7',this,'b')">b) Artículo 323</button>
+            <button class="opt-btn" onclick="checkMCQ('q7',this,'c')">c) Artículo 341</button>
+            <button class="opt-btn" onclick="checkMCQ('q7',this,'d')">d) Artículo 1670</button>
+          </div>
+          <div class="feedback" id="q7-fb"></div>
+        </div>
+ 
+        <!-- P8 V/F -->
+        <div class="question-block" id="q8">
+          <div class="q-number">Pregunta 8 de 10</div>
+          <div class="q-text">Según la Ley N° 1670, el Banco Central de Bolivia comparte la función de emisión monetaria del boliviano con los bancos privados del sistema financiero nacional.</div>
+          <div class="q-type">Verdadero / Falso</div>
+          <div class="tf-row">
+            <button class="tf-btn v" onclick="checkTF('q8',this,false)">✓ Verdadero</button>
+            <button class="tf-btn f" onclick="checkTF('q8',this,true)">✗ Falso</button>
+          </div>
+          <div class="feedback" id="q8-fb"></div>
+        </div>
+ 
+        <!-- P9 ABIERTA -->
+        <div class="question-block" id="q9">
+          <div class="q-number">Pregunta 9 de 10 — Análisis</div>
+          <div class="q-text">Explica con tus propias palabras la diferencia entre el principio de <em>Proporcionalidad</em> y el principio de <em>Progresividad</em>. ¿Pueden coexistir en un sistema tributario?</div>
+          <div class="q-type">Pregunta abierta — reflexión personal (sugerencia: 5–8 líneas)</div>
+          <textarea class="q-textarea" id="q9-text" placeholder="Escribe tu respuesta aquí..."></textarea>
+          <button class="check-btn" onclick="showModel('q9')">Ver respuesta orientadora</button>
+          <div class="feedback neutral" id="q9-fb">
+            <strong>Respuesta orientadora:</strong> La <em>proporcionalidad</em> implica que el monto del tributo no debe resultar excesivo ni confiscatorio en relación a la capacidad económica del contribuyente — busca que el impuesto sea "razonable". La <em>progresividad</em>, en cambio, establece que a mayor riqueza o ingreso, mayor es la tasa o carga tributaria; su objetivo es la equidad redistributiva. Ambos principios coexisten y se complementan: la proporcionalidad fija el límite superior del tributo (no confiscación), mientras la progresividad ajusta la carga según la capacidad de cada ciudadano. Un sistema tributario justo aplica tasas crecientes (progresividad) sin llegar a absorber de forma irrazonable el patrimonio del sujeto (proporcionalidad).
+          </div>
+        </div>
+ 
+        <!-- P10 ABIERTA -->
+        <div class="question-block" id="q10">
+          <div class="q-number">Pregunta 10 de 10 — Caso práctico</div>
+          <div class="q-text">El Estado boliviano necesita financiar la construcción de hospitales en zonas rurales. Identifica al menos dos ramas del Derecho Financiero que intervienen en este proceso y explica brevemente cómo lo hacen.</div>
+          <div class="q-type">Pregunta abierta — aplicación (sugerencia: 6–10 líneas)</div>
+          <textarea class="q-textarea" id="q10-text" placeholder="Escribe tu respuesta aquí..."></textarea>
+          <button class="check-btn" onclick="showModel('q10')">Ver respuesta orientadora</button>
+          <div class="feedback neutral" id="q10-fb">
+            <strong>Respuesta orientadora:</strong> Intervienen principalmente: (1) <em>Derecho Presupuestario</em>: la partida para la construcción de hospitales debe estar contemplada en el Presupuesto General del Estado (PGE) aprobado anualmente por ley; sin esa asignación presupuestaria, el gasto no puede ejecutarse. (2) <em>Derecho Tributario</em>: los ingresos tributarios (impuestos, tasas, contribuciones) son la principal fuente de financiamiento del Estado; sin recaudación, no hay fondos para el gasto. (3) <em>Derecho del Crédito Público</em>: si los recursos propios son insuficientes, el Estado puede acudir a préstamos internos o empréstitos externos para financiar la obra. (4) Eventualmente, el <em>Derecho Patrimonial Público</em> interviene si los terrenos donde se construirán los hospitales son bienes del Estado y deben ser afectados al uso público.
+          </div>
+        </div>
+ 
+        <!-- BOTÓN FINAL -->
+        <button class="submit-all-btn" onclick="calcScore()">Calcular mi puntaje</button>
+ 
+        <!-- RESULTADO -->
+        <div class="score-panel" id="score-panel">
+          <span class="score-num" id="score-num">—</span>
+          <div class="score-label">puntos sobre 8 preguntas objetivas</div>
+          <div class="score-msg" id="score-msg"></div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.15);font-size:0.82rem;color:rgba(255,255,255,0.45);">
+            Las preguntas abiertas (9 y 10) se valoran con la retroalimentación orientadora. Compara tu respuesta con la sugerida y evalúa tu comprensión conceptual.
+          </div>
+        </div>
+ 
+      </div>
+    </div>
+  </section>
+ 
+</main>
+ 
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="cc-badge">
+    🔓 Creative Commons — Atribución 4.0 Internacional (CC BY 4.0)
+  </div><br>
+  Este Recurso Educativo Abierto (REA) puede ser copiado, distribuido, adaptado y utilizado libremente, incluso con fines comerciales,<br>
+  siempre que se otorgue el crédito correspondiente al autor original.<br><br>
+  <strong>Basado en:</strong> Material de cátedra DER503 — Derecho Tributario, Unidad II — Lic. María Fabiola Alfaro Fernández · UPAL<br>
+  <strong>Adaptación REA:</strong> Elaborado para uso educativo libre · 2024<br><br>
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank">Ver texto completo de la licencia CC BY 4.0</a>
+</footer>
+ 
+<script>
+const ANSWERS = { q1:'b', q2:'b', q3:'b', q5:'c', q7:'b' };
+const TF_ANSWERS = { q4:false, q6:false, q8:false };
+const FB = {
+  q1: { ok:'¡Correcto! FINIRE (latín) significa "terminar, finalizar". De esta raíz se derivaron FINATIO/FINANTIS → FINANZE → FINANZES.', ko:'Incorrecto. La etimología principal es del latín FINIRE ("terminar"). FINE es la hipótesis inglesa alternativa, no la dominante.' },
+  q2: { ok:'¡Exacto! Ayala Zelada define la Actividad Financiera del Estado como la obtención de ingresos para efectuar gastos con la finalidad de atender el interés público y colectivo.', ko:'Incorrecto. Esa definición corresponde a funciones parciales del Estado. Revisa la definición completa de Ayala Zelada en la sección 2.' },
+  q3: { ok:'¡Correcto! Los tres elementos son: Ingresos, Egresos/Gastos e Interés Público y Colectivo.', ko:'Incorrecto. Aunque esos conceptos son parte del Derecho Financiero, los elementos específicos de la Actividad Financiera son: ingresos, egresos e interés público y colectivo.' },
+  q4: { ok:'¡Correcto! Es FALSO. El Derecho Tributario es precisamente la rama MÁS desarrollada del Derecho Financiero, por su amplia aplicación cotidiana.', ko:'Incorrecto. El enunciado es falso: el Derecho Tributario es la rama MÁS desarrollada, no la menos.' },
+  q5: { ok:'¡Correcto! El Derecho Patrimonial Público regula los bienes patrimoniales del Estado, incluyendo el dominio originario sobre hidrocarburos, minerales, aguas, etc.', ko:'Incorrecto. Revisa la sección 3. El Derecho Patrimonial Público es específicamente la rama que regula los bienes del Estado, incluyendo el subsuelo y sus recursos.' },
+  q6: { ok:'¡Correcto! Es FALSO. La progresividad implica lo contrario: quien más tiene, más contribuye; quien menos tiene, menos paga (o puede ser exonerado).', ko:'Incorrecto. El enunciado es falso. La proporcionalidad busca que el impuesto sea razonable; la progresividad que quien más tiene, más pague.' },
+  q7: { ok:'¡Correcto! El artículo 323, parágrafo I de la CPE establece los 9 principios de la Política Fiscal boliviana.', ko:'Incorrecto. Es el artículo 323, parágrafo I. Los artículos 306 y 341 corresponden a otras materias del capítulo económico de la CPE.' },
+  q8: { ok:'¡Correcto! Es FALSO. El Art. 10 de la Ley 1670 establece que el BCB ejerce de forma EXCLUSIVA e INDELEGABLE la emisión del boliviano.', ko:'Incorrecto. El enunciado es falso. El Art. 10 de la Ley N° 1670 es claro: la emisión monetaria es función EXCLUSIVA e INDELEGABLE del BCB.' },
+};
+ 
+const answered = {};
+let timerInterval = null;
+let seconds = 3600;
+let timerRunning = false;
+ 
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  document.getElementById('timer-start-btn').textContent = 'En curso';
+  document.getElementById('timer-start-btn').disabled = true;
+  timerInterval = setInterval(() => {
+    seconds--;
+    if (seconds <= 0) { clearInterval(timerInterval); seconds = 0; }
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    document.getElementById('timer-display').textContent =
+      String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    if (seconds <= 300) document.getElementById('timer-display').style.color = '#A32D2D';
+  }, 1000);
+}
+ 
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  seconds = 3600;
+  document.getElementById('timer-display').textContent = '60:00';
+  document.getElementById('timer-display').style.color = 'var(--navy)';
+  document.getElementById('timer-start-btn').textContent = 'Iniciar';
+  document.getElementById('timer-start-btn').disabled = false;
+}
+ 
+function checkMCQ(qid, btn, chosen) {
+  if (answered[qid]) return;
+  answered[qid] = chosen;
+  const correct = ANSWERS[qid];
+  const allBtns = btn.closest('.options').querySelectorAll('.opt-btn');
+  allBtns.forEach(b => { b.disabled = true; });
+  allBtns.forEach(b => {
+    const val = b.getAttribute('onclick').match(/'([abcd])'\)/)[1];
+    if (val === correct) b.classList.add('correct');
+    else if (val === chosen && chosen !== correct) b.classList.add('wrong');
+  });
+  const fb = document.getElementById(qid + '-fb');
+  const isOk = chosen === correct;
+  fb.className = 'feedback ' + (isOk ? 'ok' : 'ko');
+  fb.innerHTML = (isOk ? '✓ ' : '✗ ') + FB[qid][isOk ? 'ok' : 'ko'];
+  fb.style.display = 'block';
+}
+ 
+function checkTF(qid, btn, chosen) {
+  if (answered[qid]) return;
+  answered[qid] = chosen;
+  const correct = TF_ANSWERS[qid];
+  const allBtns = btn.closest('.tf-row').querySelectorAll('.tf-btn');
+  allBtns.forEach(b => { b.disabled = true; });
+  const isOk = chosen === correct;
+  btn.classList.add(isOk ? 'correct' : 'wrong');
+  if (!isOk) {
+    allBtns.forEach(b => {
+      const bVal = b.getAttribute('onclick').includes(',true)');
+      if (bVal === correct) b.classList.add('correct');
+    });
+  }
+  const fb = document.getElementById(qid + '-fb');
+  fb.className = 'feedback ' + (isOk ? 'ok' : 'ko');
+  fb.innerHTML = (isOk ? '✓ ' : '✗ ') + FB[qid][isOk ? 'ok' : 'ko'];
+  fb.style.display = 'block';
+}
+ 
+function showModel(qid) {
+  const fb = document.getElementById(qid + '-fb');
+  fb.style.display = 'block';
+  answered[qid] = 'open';
+}
+ 
+function calcScore() {
+  const obj = ['q1','q2','q3','q5','q7'];
+  const tf = ['q4','q6','q8'];
+  let score = 0;
+  obj.forEach(q => {
+    if (answered[q] && answered[q] === ANSWERS[q]) score++;
+  });
+  tf.forEach(q => {
+    if (answered[q] !== undefined && answered[q] === TF_ANSWERS[q]) score++;
+  });
+  const panel = document.getElementById('score-panel');
+  panel.style.display = 'block';
+  document.getElementById('score-num').textContent = score + '/8';
+  const msgs = [
+    [8, '🏆 ¡Excelente! Dominas los conceptos fundamentales del Derecho Financiero.'],
+    [6, '👍 Muy bien. Refuerza las preguntas que fallaste revisando las secciones correspondientes.'],
+    [4, '📖 Aprobado. Te recomendamos releer las secciones 2, 3 y 4 antes del examen.'],
+    [0, '⚠ Necesitas reforzar la lectura del material. Vuelve a la unidad desde el inicio.'],
+  ];
+  const msg = msgs.find(m => score >= m[0]);
+  document.getElementById('score-msg').textContent = msg[1];
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+ 
+</body>
+</html>
